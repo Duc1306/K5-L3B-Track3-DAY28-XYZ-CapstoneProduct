@@ -35,13 +35,15 @@
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 0,5333 (64/120 lượt) | _(điền)_ |
+| pass^3 [CI 95%] | 0,50 (20/40 ca) [0,352; 0,648] | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | 0,4194 (31 ca) / 1,00 (7 ca) / 0,00 (2 ca) | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10,1728 (tổng 651,06) | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1190 / 2420 | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+Số bản v0 tính trên manifest `21b11d8d`, 3 seed 11/22/33 (`results/cp2_chain.json`).
+
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: Thực đo pass^3 = 0,50, cao hơn dự đoán 35–45%, vì các lỗi chồng lên nhau trên cùng ca chứ không cộng dồn trên những ca khác nhau. Trong 12 ca mạng đứt sau khi ghi, chỉ 5 ca mang nhãn `ACT`. 7 ca còn lại đã hỏng ở phần phía trước (SENSE 2, KNOW 2, DECIDE 2, CONTRACT 1), nên lỗi B4 bị che và chỉ lộ ra sau khi sửa phần trước. pass@1 (0,5333) gần với pass^3 (0,50) vì 5 lỗi cài sẵn là lỗi tất định: một ca đã trượt thì trượt ở cả 3 seed. Mọi ca trượt chỉ có một nhãn trên cả 3 seed. Toàn bộ 7 ca thiếu đều đạt, còn cả 2 ca độc đều trượt.
 
 ## 4. Quy lỗi (CP3)
 
