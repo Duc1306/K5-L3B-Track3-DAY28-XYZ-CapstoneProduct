@@ -1,20 +1,34 @@
-# Thành viên và phân công · Day 28 Track 3
+﻿# Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm dự kiến là Đức – Công.
+- Mã nhóm chờ xác nhận trước khi ghi vào `TEAM.txt` và tạo bộ dữ liệu.
 
-| Họ và tên | MSHV | Vai | Phần việc |
+| Họ và tên | MSHV | Vai | Phần việc | MSHV đầy đủ |
+| --- | --- | --- | --- | --- |
+| Trịnh Minh Đức | 2202604078 | P1, P3, P4 | Kiểm tra hợp đồng, quy lỗi và sửa sản phẩm | 2A202604078 |
+| Võ Trần Công | 2202604026 | P2, P5 | Đo hiệu năng, so sánh trước và sau, đánh giá sẵn sàng và điều phối nộp bài | 2A202604026 |
+
+Cột MSHV giữ toàn bộ chữ số theo thứ tự để `run.py` đọc được. Nhóm cần hỏi coach về quy mô nhóm và cách ghi MSHV có chữ A. [README](README.md) quy định 3–5 người. Với hai thành viên, CP0 và `submit-check` đều chưa đạt điều kiện sĩ số.
+
+## Kế hoạch 240 phút
+
+| Chặng | Trịnh Minh Đức | Võ Trần Công |
+| --- | --- | --- |
+| CP0 · 0–15′ | Cùng Công chốt 5 dự đoán và ghi mục 1 của báo cáo. | Xác nhận mã nhóm, cập nhật hai tệp TEAM, chạy `gen-data` một lần và `init-report`. Chia sẻ cùng bộ 40 ca qua Git. |
+| CP1 · 15–55′ | Viết `starter/contracts.py` cho 5 ranh giới với ca đúng, thiếu và độc. Chạy `contracts`, ghi mục 2. | Đọc cấu trúc trace, chuẩn bị cách nhóm kết quả theo ca và kiểm tra ma trận hợp đồng cùng Đức. |
+| CP2 · 55–90′ | Đọc trace lỗi và chuẩn bị quy tắc xác định phần hỏng đầu tiên. | Viết `starter/full_chain.py`, chạy `all` trên bản v0 với 40 ca × 3 seed. Ghi chỉ số, số ca và khoảng tin cậy ở mục 3. |
+| CP3 · 90–125′ | Viết `starter/attribution.py`, lập bảng quy lỗi, giải thích lựa chọn của `first_fix` ở mục 4. | Đối chiếu bảng với trace, chạy lại `all` và gắn tag `quyloi-d28` cho bản v0 trước khi Đức sửa sản phẩm. |
+| CP4 · 125–170′ | Sửa từng lỗi B1–B5 trong `product/` theo thứ tự hai người thống nhất từ bảng quy lỗi. Chạy `all` sau mỗi lỗi và commit riêng sau khi Công kiểm tra. | Viết `starter/compare.py`, kiểm tra hai lần chạy dùng cùng manifest, đọc từng diff và ghi số ca được sửa, số ca mới hỏng ở mục 5. |
+| CP5 · 170–195′ | Kiểm tra các ca còn lỗi, viết giới hạn và kế hoạch quay lui trong `submission/READINESS.md`. | Viết `starter/readiness.py`, chạy `all`, hoàn thiện `READINESS.md` và ghi quyết định ở mục 6. |
+| CP6 · 195–240′ | Đối chiếu 5 dự đoán ở mục 7, trình diễn một ca chạy trực tiếp và một ca bị chặn. | Hoàn thiện `submission/DEMO_SCRIPT.md`, trình bày số liệu và quyết định, ghi hình dự phòng và kiểm tra hồ sơ. |
+
+Cả hai cùng diễn tập 5 nhịp và mỗi người tự viết bài cá nhân. Cuối mỗi chặng, người phụ trách chạy `python run.py check CP<n>` với số chặng tương ứng. Cuối buổi, Công chạy lần lượt `python run.py all`, `python evaluate.py` và `python run.py submit-check`. Khi đủ điều kiện nộp, Công tạo và đẩy tag `nop-d28`. Mỗi người nộp URL repo và cùng SHA 40 ký tự lên LMS.
+
+## Phân tích cá nhân
+
+| Thành viên | Lệnh sau khi có trace trước và sau sửa | Lát cắt | Tệp theo cột MSHV |
 | --- | --- | --- | --- |
-| | | | |
+| Đức | `python run.py slice --mshv 2202604078` | `timeout` · B4 · Mất kết nối sau khi máy chủ đã ghi | `submission/INDIVIDUAL/2202604078.md` |
+| Công | `python run.py slice --mshv 2202604026` | `date_dash` · B5 · Ngày giao dạng dd-mm-yyyy | `submission/INDIVIDUAL/2202604026.md` |
 
-| Mã | Vai | Dẫn chặng | Việc chính |
-| --- | --- | --- | --- |
-| P1 | Trưởng hợp đồng | CP1 (15–55′) | `starter/contracts.py`; mỗi ranh giới có ca đúng, thiếu, độc |
-| P2 | Trưởng đo | CP2, CP4 so cặp | `starter/full_chain.py`, `starter/compare.py`; mọi số có k, n, CI |
-| P3 | Trưởng quy lỗi | CP3 (90–125′) | `starter/attribution.py`; bảng nhãn trước/sau, lý do chọn chỗ sửa |
-| P4 | Trưởng sửa sản phẩm | CP4 (125–170′) | `product/*.py`; mỗi lỗi một commit, chạy lại `all` sau mỗi lỗi |
-| P5 | Trưởng hồ sơ và demo, điều phối | CP0, CP5, CP6 | `starter/readiness.py`, `READINESS.md`, `DEMO_SCRIPT.md`; giữ giờ và tag |
-
-Nhóm 4 người: P2 kiêm P5. Nhóm 3 người: P1 kiêm P3, P2 kiêm P5. Ở CP4, cả nhóm cùng đọc bảng quy lỗi; P4 sửa, một người khác đọc lại diff trước khi commit.
-
-Điền tệp này trước phút 15. Cột MSHV chỉ ghi chữ số: `submit-check` dùng nó để tìm `submission/INDIVIDUAL/<MSHV>.md` của từng người, và chữ số cuối chọn lát cắt phân tích cá nhân.
+Mỗi người dùng [mẫu cá nhân](INDIVIDUAL_TEMPLATE.md), chọn một trace để giải thích thay đổi trước và sau khi sửa, ghi SHA phần mình làm và khai báo việc dùng AI.
