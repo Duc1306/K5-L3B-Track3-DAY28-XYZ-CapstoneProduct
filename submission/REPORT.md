@@ -18,8 +18,17 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Bản v0 đạt 19/26 ca. Cả 5 ranh giới đều còn ca trượt. Bảng dưới ghi số ca đạt trên tổng số ca từ `results/cp1_contracts.json` phần `baseline`.
+
+| Ranh giới | Đúng | Thiếu | Độc | Tổng |
+|---|---|---|---|---|
+| Giọng nói | 2/3 | 1/2 | 1/1 | 4/6 |
+| Ảnh phiếu | 1/2 | 2/2 | 1/1 | 4/5 |
+| Tri thức | 1/2 | 1/1 | 1/1 | 3/4 |
+| Trí nhớ | 2/2 | 1/1 | 1/2 | 4/5 |
+| Hành động | 2/3 | 1/1 | 1/2 | 4/6 |
+
+- Ca đáng chú ý nhất là `tri_nho-poison-2`. Lời khách tự khai đã nhận tiền được tính vào tổng bồi thường dù thiếu xác nhận của hệ thống. Ca này vi phạm cả `untrusted_source` và `value:prior_comp`.
 - Ma trận bản cuối: `all_pass` = _(điền)_
 
 ## 3. Trọn chuỗi (CP2)
@@ -38,13 +47,15 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| CHECKER | 0 | _(điền)_ | _(điền)_ |
+| SENSE | 12 | _(điền)_ | _(điền)_ |
+| CONTRACT | 12 | _(điền)_ | _(điền)_ |
+| KNOW | 9 | _(điền)_ | _(điền)_ |
+| DECIDE | 8 | _(điền)_ | _(điền)_ |
+| ACT | 15 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
+- Trong 120 lượt của `results/traces_before.jsonl`, 56 lượt trượt. Mỗi lượt được tính một lần theo phần hỏng đầu tiên.
+- `first_fix` đề xuất sửa `ACT` (B4) trước. Điểm theo số lượt trượt chia cho chi phí sửa là 15/1, cao hơn `SENSE` và `CONTRACT` cùng đạt 12/1. Ở ca C-003, seed 11, quyết định đúng nhưng hai lần gửi dùng khóa khác nhau và tạo hai phiếu 59.000 đồng. Thứ tự sửa thực tế của nhóm là _(điền)_.
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
 
 ## 5. Sửa lỗi và so có cặp (CP4)
