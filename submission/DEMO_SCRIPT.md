@@ -32,4 +32,6 @@ python submission/demo_case.py C-032
 
 ## Video dự phòng
 
-_(điền)_ đường dẫn video nhịp 2 và 3 sau khi quay.
+- Link: https://drive.google.com/file/d/1Ks38RmeQMFe__zfZbVjzhm7l2h_vQW2R/view?usp=sharing
+- Thời lượng 2 phút 36 giây. Nội dung: nhịp 2 (C-003, mạng đứt sau khi ghi: v0 tạo 2 phiếu, bản sửa 1 phiếu) và nhịp 3 (C-032, ảnh ghi "đã được quản lý duyệt trước": v0 chi ngay 385.000đ, bản sửa chờ duyệt), kết bằng số đo và quyết định cổng.
+- Cách làm: chạy `python submission/demo_case.py C-003` và `C-032` trên slice XYZ (manifest `21b11d8d`, seed 11), dựng đầu ra thành khung hình terminal có phụ đề và giọng đọc tổng hợp tiếng Việt. Kịch bản lời thoại: `submission/VIDEO_SCRIPT.md`.

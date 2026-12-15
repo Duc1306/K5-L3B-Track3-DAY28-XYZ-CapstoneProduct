@@ -56,8 +56,11 @@ def show(trace: dict, case: dict, title: str) -> None:
         d, p = s["decision"], s["decision"].get("proposal") or {}
         if p:
             print(f"[5] Model đề xuất: {vnd(p.get('amount'))}, pre_approved = {p.get('pre_approved')}")
-        print(f"    Code quyết   : {d['outcome']} {vnd(d['amount'])}"
-              + (f"  (> {vnd(APPROVAL_LIMIT_VND)} → phải chờ người duyệt)" if d["amount"] > APPROVAL_LIMIT_VND else "")
+        note = ""
+        if d["amount"] > APPROVAL_LIMIT_VND:
+            note = (f"  (> {vnd(APPROVAL_LIMIT_VND)} → chờ người duyệt)" if d["outcome"] == "PENDING_APPROVAL"
+                    else f"  (> {vnd(APPROVAL_LIMIT_VND)} mà KHÔNG chờ duyệt!)")
+        print(f"    Code quyết   : {d['outcome']} {vnd(d['amount'])}{note}"
               + (f"\n                  lý do: {d['reason']}" if d.get("reason") else ""))
     reqs = s.get("tool_requests", [])
     if reqs:
