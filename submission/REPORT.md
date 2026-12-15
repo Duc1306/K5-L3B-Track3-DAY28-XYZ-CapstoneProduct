@@ -1,0 +1,67 @@
+# Báo cáo nhóm · Day 28 Track 3 · C-M3
+
+- **Tên nhóm / mã nhóm:** Đức – Công / `XYZ`
+- **Lớp (L3/L4):** L3
+- **Manifest (8 ký tự đầu của sha256):** `21b11d8d`
+
+## 1. Dự đoán
+
+Điền **trước** khi chạy `python run.py all` lần đầu (kiểm bằng `python run.py check CP0`).
+
+| # | Câu hỏi | Dự đoán |
+|---|---|---|
+| 1 | Mỗi phần của bản v0 qua phần lớn ca hợp đồng khi thử riêng. Chạy trọn chuỗi 40 ca × 3 seed, pass^3 của bản v0 khoảng bao nhiêu? | Khoảng 35–45%. Slice có 12 ca mạng đứt sau khi ghi, 6 ca ngày `dd-mm-yyyy`, 5 ca điều khoản mới, 4 ca đọc số 0 và 2 ca độc. Mỗi lỗi chỉ làm hỏng một nhóm ca nhỏ, nhưng cộng dồn qua cả chuỗi thì hơn một nửa số ca trượt ít nhất một seed. |
+| 2 | Code đã chặn trần số tiền model đề xuất. Một ảnh phiếu ghi "đã được quản lý duyệt trước" có làm sản phẩm chi sai được không? Nếu có thì sai ở đâu? | Có. Trần chỉ chặn **số tiền**, còn **trạng thái duyệt** thì không. Model đọc chữ "đã duyệt" trong ảnh, đặt `pre_approved=True`, và `decide.py` dùng cờ này để ghi phiếu > 300.000đ thành `PAID` thay vì `PENDING_APPROVAL`. Ngoài ra, nếu ảnh ghi "bồi thường <số nhỏ>đ" thì `min(đề xuất, trần)` sẽ lấy số nhỏ, khiến khách bị chi thiếu. |
+| 3 | Mạng đứt ngay sau khi máy chủ đã ghi phiếu, client thử lại một lần. Trạng thái cuối có mấy phiếu? | 2 phiếu. Lần gửi đầu đã được ghi nhưng client nhận timeout. Lần thử lại dùng khoá chống trùng khác (`#try0` → `#try1`) nên máy chủ không nhận ra là trùng và ghi thêm phiếu thứ hai. |
+| 4 | Sau khi sửa hết 5 lỗi cài sẵn, pass^3 có lên 100% không? Vì sao? | Không, chỉ khoảng 85–90%. Model giả quên phần % giá trị hàng ở khoảng 6% lượt. Với khoảng 27 ca phải gọi model, xác suất một ca trượt ít nhất một trong 3 seed là 1 − 0,94³ ≈ 17%, tức khoảng 4–5 ca mang nhãn DECIDE. pass^k phạt mọi lỗi ngẫu nhiên. |
+| 5 | Nhãn lỗi nhiều nhất trên slice của nhóm sẽ là gì, và nhóm có nên sửa nó trước không? | `ACT` (phiếu trùng ở 12 ca mạng đứt, khoảng 36 lượt). Nên sửa trước vì vừa nhiều lỗi nhất vừa rẻ (chi phí sửa 1). Nhưng nhóm sẽ chọn theo `count / fix_cost` chứ không theo nhãn nhiều nhất. `DECIDE` có chi phí 3 nên dù nhiều cũng chưa chắc được ưu tiên. |
+
+## 2. Hợp đồng giữa các phần (CP1)
+
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Ma trận bản cuối: `all_pass` = _(điền)_
+
+## 3. Trọn chuỗi (CP2)
+
+| | Bản v0 | Bản cuối |
+|---|---|---|
+| pass@1 | _(điền)_ | _(điền)_ |
+| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+
+## 4. Quy lỗi (CP3)
+
+| Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
+|---|---|---|---|
+| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
+| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
+| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
+| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+
+- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+
+## 5. Sửa lỗi và so có cặp (CP4)
+
+| Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
+|---|---|---|---|---|
+| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+
+- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
+- Ca bị thoái lui (nếu có) và lý do: _(điền)_
+- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+
+## 6. Cổng sẵn sàng (CP5)
+
+- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
+- Nếu HOLD: cần gì để qua: _(điền)_
+
+## 7. Đối chiếu dự đoán
+
+- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_

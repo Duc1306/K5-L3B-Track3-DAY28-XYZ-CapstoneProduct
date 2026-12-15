@@ -1,7 +1,7 @@
 ﻿# Thành viên và phân công · Day 28 Track 3
 
 - Tên nhóm dự kiến là Đức – Công.
-- Mã nhóm chờ xác nhận trước khi ghi vào `TEAM.txt` và tạo bộ dữ liệu.
+- Mã nhóm: `XYZ` (đã ghi vào `TEAM.txt`, slice sinh một lần, manifest `21b11d8d…`).
 
 | Họ và tên | MSHV | Vai | Phần việc | MSHV đầy đủ |
 | --- | --- | --- | --- | --- |
