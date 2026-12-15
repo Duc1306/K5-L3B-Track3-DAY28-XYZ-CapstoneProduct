@@ -16,6 +16,9 @@ Tổng thời lượng dự kiến 5 phút.
 $env:PYTHONUTF8 = '1'
 python run.py all
 python -c "import json; rows=map(json.loads,open('results/traces_after.jsonl',encoding='utf8')); [print(t['case_id'],t['steps']['voice']['order_id'],t['steps']['receipt']['raw_text'],t['steps']['knowledge']['policy_id'],t['steps']['tool_requests'],t['final_state']) for t in rows if t['case_id'] in ('C-003','C-032') and t['seed']==11]"
+# Hoặc chạy live từng ca, so bản v0 và bản hiện tại (kịch bản quay: submission/VIDEO_SCRIPT.md)
+python submission/demo_case.py C-003
+python submission/demo_case.py C-032
 ```
 
 ## Hội đồng sẽ hỏi gì
