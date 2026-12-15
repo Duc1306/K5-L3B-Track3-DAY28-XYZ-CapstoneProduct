@@ -8,7 +8,7 @@
 | Trịnh Minh Đức | 2202604078 | P1, P3, P4 | Kiểm tra hợp đồng, quy lỗi và sửa sản phẩm | 2A202604078 |
 | Võ Trần Công | 2202604026 | P2, P5 | Đo hiệu năng, so sánh trước và sau, đánh giá sẵn sàng và điều phối nộp bài | 2A202604026 |
 
-Cột MSHV giữ toàn bộ chữ số theo thứ tự để `run.py` đọc được. Nhóm cần hỏi coach về quy mô nhóm và cách ghi MSHV có chữ A. [README](README.md) quy định 3–5 người. Với hai thành viên, CP0 và `submit-check` đều chưa đạt điều kiện sĩ số.
+Cột MSHV giữ toàn bộ chữ số theo thứ tự để `run.py` đọc được. MSHV đầy đủ có chữ A được ghi ở cột cuối. [README](README.md) quy định 3–5 người; lab coach đã xác nhận nhóm 2 người vẫn được nộp. Vì vậy mục "TEAM.md có ≥ 3 thành viên" trong `check CP0` và `submit-check` còn báo CHƯA ĐẠT là do sĩ số, mọi mục khác đều đạt.
 
 ## Kế hoạch 240 phút
 
